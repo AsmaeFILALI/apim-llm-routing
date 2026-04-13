@@ -1,0 +1,8 @@
+fastapi==0.115.*
+pydantic==2.10.*
+pydantic-settings==2.7.*
+uvicorn[standard]==0.34.*
+gunicorn==23.*
+httpx==0.28.*
+azure-identity==1.19.*
+python-dotenv==1.1.*

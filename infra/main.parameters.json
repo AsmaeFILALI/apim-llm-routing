@@ -1,0 +1,128 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "baseName": {
+      "value": "llm-gateway"
+    },
+    "location": {
+      "value": "canadaeast"
+    },
+    "appServicePlanSku": {
+      "value": "B1"
+    },
+    "apimSku": {
+      "value": "Developer"
+    },
+    "apimPublisherEmail": {
+      "value": "admin@example.com"
+    },
+    "apimPublisherName": {
+      "value": "LLM Gateway Team"
+    },
+    "apimSubscriptionKey": {
+      "value": ""
+    },
+    "stubMode": {
+      "value": false
+    },
+    "openaiResources": {
+      "value": [
+        {
+          "name": "aoai-primary",
+          "location": "canadaeast",
+          "skuName": "S0",
+          "deployments": [
+            {
+              "name": "gpt4-deployment-01",
+              "modelFamily": "gpt-4",
+              "modelName": "gpt-4.1",
+              "modelVersion": "2025-04-14",
+              "skuName": "GlobalStandard",
+              "skuCapacity": 10
+            },
+            {
+              "name": "gpt4o-deployment-01",
+              "modelFamily": "gpt-4o",
+              "modelName": "gpt-4o",
+              "modelVersion": "2024-11-20",
+              "skuName": "Standard",
+              "skuCapacity": 10
+            }
+          ]
+        },
+        {
+          "name": "aoai-secondary",
+          "location": "eastus",
+          "skuName": "S0",
+          "deployments": [
+            {
+              "name": "gpt4-deployment-02",
+              "modelFamily": "gpt-4",
+              "modelName": "gpt-4.1",
+              "modelVersion": "2025-04-14",
+              "skuName": "Standard",
+              "skuCapacity": 10
+            },
+            {
+              "name": "gpt4o-deployment-02",
+              "modelFamily": "gpt-4o",
+              "modelName": "gpt-4o",
+              "modelVersion": "2024-11-20",
+              "skuName": "Standard",
+              "skuCapacity": 10
+            }
+          ]
+        }
+      ]
+    },
+    "apimBackendDefinitions": {
+      "value": [
+        {
+          "name": "gpt4-deployment-01",
+          "url": "https://aoai-primary.openai.azure.com/openai/deployments/gpt4-deployment-01/chat/completions",
+          "modelFamily": "gpt-4",
+          "description": "gpt-4.1 — gpt4-deployment-01 on aoai-primary"
+        },
+        {
+          "name": "gpt4-deployment-02",
+          "url": "https://aoai-secondary.openai.azure.com/openai/deployments/gpt4-deployment-02/chat/completions",
+          "modelFamily": "gpt-4",
+          "description": "gpt-4.1 — gpt4-deployment-02 on aoai-secondary"
+        },
+        {
+          "name": "gpt4o-deployment-01",
+          "url": "https://aoai-primary.openai.azure.com/openai/deployments/gpt4o-deployment-01/chat/completions",
+          "modelFamily": "gpt-4o",
+          "description": "gpt-4o — gpt4o-deployment-01 on aoai-primary"
+        },
+        {
+          "name": "gpt4o-deployment-02",
+          "url": "https://aoai-secondary.openai.azure.com/openai/deployments/gpt4o-deployment-02/chat/completions",
+          "modelFamily": "gpt-4o",
+          "description": "gpt-4o — gpt4o-deployment-02 on aoai-secondary"
+        }
+      ]
+    },
+    "apimPoolDefinitions": {
+      "value": [
+        {
+          "name": "gpt4-pool",
+          "description": "GPT-4 round-robin pool",
+          "members": [
+            "gpt4-deployment-01",
+            "gpt4-deployment-02"
+          ]
+        },
+        {
+          "name": "gpt4o-pool",
+          "description": "GPT-4o round-robin pool",
+          "members": [
+            "gpt4o-deployment-01",
+            "gpt4o-deployment-02"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "baseName": {
+      "value": "llm-gateway"
+    },
+    "location": {
+      "value": "canadaeast"
+    },
+    "appServicePlanSku": {
+      "value": "B1"
+    },
+    "apimSku": {
+      "value": "Developer"
+    },
+    "apimPublisherEmail": {
+      "value": "admin@example.com"
+    },
+    "apimPublisherName": {
+      "value": "LLM Gateway Team"
+    }
+  }
+}

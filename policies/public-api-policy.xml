@@ -1,0 +1,54 @@
+<!--
+  ============================================================
+  Policy: Public Chat API
+  Path:   /api/chat
+  ============================================================
+  Forwards the client request to the App Service backend.
+  The backend URL is set at the API level (serviceUrl) so
+  set-backend-service is not needed here unless you want
+  to override dynamically.
+  ============================================================
+-->
+<policies>
+  <inbound>
+    <base />
+    <!-- Preserve the original Host header for App Service -->
+    <set-header name="X-Forwarded-Host" exists-action="skip">
+      <value>@(context.Request.OriginalUrl.Host)</value>
+    </set-header>
+    <!-- Correlation ID for end-to-end tracing -->
+    <set-header name="X-Correlation-Id" exists-action="skip">
+      <value>@(context.RequestId.ToString())</value>
+    </set-header>
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+    <!-- Echo the correlation ID in the response -->
+    <set-header name="X-Correlation-Id" exists-action="override">
+      <value>@(context.RequestId.ToString())</value>
+    </set-header>
+  </outbound>
+  <on-error>
+    <base />
+    <set-header name="X-Correlation-Id" exists-action="override">
+      <value>@(context.RequestId.ToString())</value>
+    </set-header>
+    <return-response>
+      <set-status code="502" reason="Bad Gateway" />
+      <set-header name="Content-Type" exists-action="override">
+        <value>application/json</value>
+      </set-header>
+      <set-body>@{
+        return new JObject(
+          new JProperty("error", new JObject(
+            new JProperty("code", "bad_gateway"),
+            new JProperty("message", "The backend service is unavailable. " + context.LastError.Message)
+          ))
+        ).ToString();
+      }</set-body>
+    </return-response>
+  </on-error>
+</policies>
